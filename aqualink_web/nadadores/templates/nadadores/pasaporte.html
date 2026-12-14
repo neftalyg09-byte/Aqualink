@@ -1,0 +1,32 @@
+{% extends 'nadadores/base.html' %} {% block titulo %}Pasaporte · {{
+alumno.nombre }}{% endblock %} {% block contenido %}
+<section class="pasaporte">
+  <p class="etiqueta">Pasaporte Inteligente del Nadador</p>
+  <h2>{{ alumno.nombre }} {{ alumno.apellidos|slice:":1" }}.</h2>
+  <p><strong>Nivel:</strong> {{ alumno.nivel.nombre }}</p>
+  <p><strong>Sellos de asistencia:</strong> {{ total }}</p>
+
+  <ul class="sellos">
+    {% for s in asistencias %}
+    <li>{{ s.fecha|date:"d/m" }}</li>
+    {% endfor %}
+  </ul>
+
+  {% if user.is_authenticated %} {% if ya_registrada %}
+  <p class="mensaje-ok">Asistencia de hoy ya registrada.</p>
+  {% else %}
+  <form method="post" action="{% url 'registrar_asistencia' alumno.codigo %}">
+    {% csrf_token %}
+    <button type="submit" class="boton-grande">
+      Registrar asistencia de hoy
+    </button>
+  </form>
+  {% endif %} {% else %}
+  <p>
+    <a href="{% url 'login' %}?next={{ request.path }}"
+      >Soy personal de la escuela</a
+    >
+  </p>
+  {% endif %}
+</section>
+{% endblock %}

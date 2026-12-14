@@ -1,0 +1,293 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f7f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #527865;
+  color: white;
+  padding: 25px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+header h1 {
+  font-size: 2rem;
+}
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 50px 25px;
+}
+
+section h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #527865;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+article {
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+article img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+article h3 {
+  color: #527865;
+  margin-bottom: 10px;
+}
+
+article p {
+  margin-bottom: 8px;
+}
+
+button {
+  background-color: #527865;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #3f5f4f;
+}
+
+#proceso {
+  background-color: #e7f0eb;
+}
+
+#proceso ol {
+  max-width: 700px;
+  margin: auto;
+  padding-left: 30px;
+}
+
+#proceso li {
+  margin-bottom: 12px;
+}
+
+form {
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+form input {
+  padding: 12px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+form button {
+  align-self: center;
+}
+
+footer {
+  background-color: #527865;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* 🔹 Estilos de las nuevas pantallas (Paso 5.10) */
+.formulario,
+.formulario p {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.formulario input,
+.formulario select,
+.buscador input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.caja-login {
+  max-width: 420px;
+  margin: 40px auto;
+}
+
+.form-salir {
+  display: inline;
+}
+
+.buscador {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.mensaje-ok {
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.mensaje-error {
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.privado {
+  border: 2px solid #c62828;
+}
+
+@media (max-width: 900px) {
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 35px 20px;
+  }
+
+  article img {
+    height: 220px;
+  }
+}
+
+.pasaporte {
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+.etiqueta {
+  text-transform: uppercase;
+  font-size: 0.8em;
+  color: #00695c;
+}
+.sellos {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.sellos li {
+  width: 56px;
+  height: 56px;
+  border: 2px dashed #00695c;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85em;
+}
+.boton-grande {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.1em;
+}
+.qr {
+  text-align: center;
+  margin-top: 12px;
+}
+.indicador {
+  text-align: center;
+}
+.numero {
+  font-size: 2em;
+  font-weight: bold;
+  color: #00695c;
+}
+meter {
+  width: 100px;
+  height: 14px;
+  vertical-align: middle;
+}

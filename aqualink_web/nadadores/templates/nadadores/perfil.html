@@ -1,0 +1,88 @@
+{% extends 'nadadores/base.html' %} {% block contenido %}
+
+<section class="perfil">
+  <h2>{{ alumno.nombre }} {{ alumno.apellidos }}</h2>
+
+  <div class="card">
+    <p>
+  <strong>Fecha de nacimiento:</strong>
+  {% if alumno.fecha_nacimiento %}
+    {{ alumno.fecha_nacimiento|date:"d/m/Y" }}
+  {% else %}
+    No registrada
+  {% endif %}
+</p>
+
+<p>
+  <strong>Tutor:</strong>
+  {% if alumno.tutor_nombre or alumno.tutor_telefono %}
+    {{ alumno.tutor_nombre }}{% if alumno.tutor_telefono %} · {{ alumno.tutor_telefono }}{% endif %}
+  {% else %}
+    No registrado
+  {% endif %}
+</p>
+
+
+  <figure class="qr">
+    <img
+      src="{% url 'qr_nadador' alumno.codigo %}"
+      alt="Código QR del pasaporte de {{ alumno.nombre }}"
+      width="180"
+      height="180"
+    />
+    <figcaption>
+      <a href="{% url 'pasaporte' alumno.codigo %}">Abrir pasaporte</a>
+    </figcaption>
+  </figure>
+</section>
+
+<section>
+  <h3>Últimos tiempos</h3>
+  <ul>
+    {% for t in tiempos %}
+    <li>{{ t.fecha|date:"d/m/Y" }} · {{ t.prueba }}: {{ t.segundos }} s</li>
+    {% empty %}
+    <li>Sin tiempos registrados.</li>
+    {% endfor %}
+  </ul>
+
+  <form
+    method="post"
+    action="{% url 'registrar_tiempo' alumno.id %}"
+    class="formulario"
+  >
+    {% csrf_token %} {{ form_tiempo.as_p }}
+    <button type="submit">Guardar tiempo</button>
+  </form>
+</section>
+
+<section>
+  <h3>Evaluaciones</h3>
+  <ul>
+    {% for e in evaluaciones %}
+    <li>
+      {{ e.fecha|date:"d/m/Y" }} · {{ e.get_area_display }}: {{ e.puntaje }}/10
+      — {{ e.observacion }}
+    </li>
+    {% empty %}
+    <li>Sin evaluaciones.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="privado">
+  <h3>Incidentes médicos (confidencial)</h3>
+  <ul>
+    {% for i in incidentes %}
+    <li>
+      {% if i.fecha %} {{ i.fecha|date:"d/m/Y" }} {% else %} Sin fecha {% endif
+      %} · {% if i.descripcion %} {{ i.descripcion }} {% endif %} {% if
+      i.accion_tomada %} . Acción: {{ i.accion_tomada }} {% endif %}
+    </li>
+    {% empty %}
+    <li>Sin incidentes.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% endblock %}
