@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: aqualink
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn aqualink_web.wsgi:application"
