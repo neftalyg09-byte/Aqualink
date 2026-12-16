@@ -2,11 +2,13 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-35ld*e#)!vc5!!+r7yb895981(yon6mu6#_b)z2l*pkw4ik+x*'
+import os
 
-DEBUG = True
+SECRET_KEY = os.environ.get('SECRET_KEY', '4qh0q)waz5mrh@t#+@c(bei%_3pqvflkwo85z8oji+uztfge5z')
 
-ALLOWED_HOSTS = ['*']
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
+
+ALLOWED_HOSTS = ['aqualink-798r.onrender.com', 'localhost', '127.0.0.1']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -90,3 +92,6 @@ STATICFILES_STORAGE = (
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = '/login/'
+
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/login/'
