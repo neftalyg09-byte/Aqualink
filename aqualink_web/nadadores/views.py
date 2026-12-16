@@ -104,9 +104,10 @@ def registrar_usuario(request):
 @login_required
 def qr_nadador(request, codigo):
     alumno = get_object_or_404(Alumno, codigo=codigo)
-    ip = socket.gethostbyname(socket.gethostname())
 
-    url = f"http://{ip}:8000{reverse('pasaporte', args=[alumno.codigo])}"
+    url = request.build_absolute_uri(
+        reverse('pasaporte', args=[alumno.codigo])
+    )
 
     imagen = qrcode.make(url)
     buffer = io.BytesIO()
