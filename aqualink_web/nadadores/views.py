@@ -78,6 +78,7 @@ def perfil_nadador(request, alumno_id):
 
 # ---------------- REGISTRO DE USUARIOS ----------------
 
+@login_required
 def registrar_usuario(request):
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
@@ -88,7 +89,7 @@ def registrar_usuario(request):
                 request,
                 f'Se creó la cuenta {usuario.username}.'
             )
-            return redirect('login')
+            return redirect('registrar_usuario')
     else:
         form = UserCreationForm()
 
