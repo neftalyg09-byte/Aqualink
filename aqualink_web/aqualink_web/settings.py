@@ -9,6 +9,12 @@ SECRET_KEY = os.environ.get('SECRET_KEY', '4qh0q)waz5mrh@t#+@c(bei%_3pqvflkwo85z
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = ['aqualink-798r.onrender.com', 'localhost', '127.0.0.1']
+CSRF_TRUSTED_ORIGINS = ['https://aqualink-798r.onrender.com']
+
+_railway_domain = os.environ.get('RAILWAY_PUBLIC_DOMAIN')
+if _railway_domain:
+    ALLOWED_HOSTS.append(_railway_domain)
+    CSRF_TRUSTED_ORIGINS.append('https://' + _railway_domain)
 
 INSTALLED_APPS = [
     'django.contrib.admin',
